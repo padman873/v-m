@@ -1,9 +1,13 @@
+
 User-agent: *
 Allow: /
 Disallow: /private/
 Disallow: /admin/
 Disallow: /cgi-bin/
 Disallow: /.git/
+
+User-agent: OAI-SearchBot
+Allow: /
 
 Sitemap: https://velmarkdigital.com.my/sitemap.xml
 Host: velmarkdigital.com.my
