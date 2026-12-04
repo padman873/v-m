@@ -392,7 +392,13 @@
   .dash-dot{ width:9px; height:9px; border-radius:50%; }
   .dash-topbar .url{
     margin-left:10px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-soft);
-    background:var(--bg-soft); padding:5px 12px; border-radius:100px; flex:1;
+    background:var(--bg-soft); padding:5px 12px; border-radius:100px; flex:1; min-width:0;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .dash-demo-label{
+    flex-shrink:0; color:var(--blue-deep); background:rgba(37,99,235,.08);
+    border:1px solid rgba(37,99,235,.12); border-radius:100px; padding:5px 8px;
+    font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:.04em;
   }
   .dash-body{ background:var(--bg-soft); border-radius:14px; padding:20px; }
   .dash-row{ display:flex; gap:14px; margin-bottom:14px; }
@@ -400,12 +406,18 @@
     flex:1; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px;
     box-shadow:var(--shadow-sm);
   }
-  .dash-card .k{ font-size:11px; color:var(--ink-soft); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;}
+  .dash-card .k{ font-size:10px; line-height:1.35; color:var(--ink-soft); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;}
   .dash-card .v{ font-family:'Sora',sans-serif; font-weight:800; font-size:22px; }
   .dash-card .v.mint{ color:var(--mint-deep); }
   .dash-card .v.blue{ color:var(--blue-deep); }
+  .dash-card .support{ color:var(--ink-soft); font-size:10.5px; line-height:1.4; margin-top:3px; }
   .chart-box{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
   .chart-box .k{ font-size:11px; color:var(--ink-soft); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px; }
+  .platform-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .platform-row span{
+    color:var(--ink-soft); background:var(--bg-soft); border:1px solid var(--line);
+    border-radius:100px; padding:4px 7px; font-size:9px; line-height:1.2; font-weight:600;
+  }
   .badge-row{ display:flex; gap:8px; flex-wrap:wrap; }
   .live-badge{
     display:inline-flex; align-items:center; gap:6px;
@@ -413,7 +425,7 @@
     padding:7px 11px; border-radius:100px; background:#fff; border:1px solid var(--line);
     box-shadow:var(--shadow-sm);
   }
-  .live-badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--mint); animation:pulse 1.8s infinite; }
+  .live-badge .dot, .float-badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--mint); animation:pulse 1.8s infinite; }
   .float-badge{
     position:absolute; background:#fff; border:1px solid var(--line); border-radius:12px;
     box-shadow:var(--shadow-md); padding:10px 14px; font-family:'JetBrains Mono',monospace;
@@ -543,7 +555,7 @@
   .field label{ font-size:13px; font-weight:600; color:var(--ink); }
   .field input, .field select, .field textarea{
     font-family:'Inter',sans-serif; font-size:14.5px; padding:12px 14px;
-    border:1.5px solid var(--line); border-radius:10px; background:var(--bg-soft);
+    width:100%; min-width:0; border:1.5px solid var(--line); border-radius:10px; background:var(--bg-soft);
     color:var(--ink); transition:border-color .18s, background .18s;
   }
   .field input:focus, .field select:focus, .field textarea:focus{
@@ -638,7 +650,8 @@
     .mobile-nav a{ display:block; padding:14px 12px; border-radius:8px; color:var(--ink-soft); font-weight:600; border-bottom:1px solid var(--line); }
     .mobile-nav a:last-child{ border-bottom:none; }
     .mobile-nav a:hover{ background:var(--bg-soft); color:var(--blue-deep); }
-    .hero-grid, .about-grid, .contact-grid{ grid-template-columns:1fr; gap:32px; }
+    .hero-grid, .about-grid, .contact-grid{ grid-template-columns:minmax(0,1fr); gap:32px; }
+    .hero-grid > div{ min-width:0; }
     .price-grid{ grid-template-columns:1fr; }
     .flow{ grid-template-columns:1fr 1fr; }
     .svc-grid{ grid-template-columns:1fr 1fr; }
@@ -647,8 +660,10 @@
     section{ padding:64px 0; }
     .dash{ transform:none; margin-top:24px; }
     .hero-trust{ flex-direction:column; gap:16px; }
-    .form-row{ grid-template-columns:1fr !important; }
-    .contact-grid{ grid-template-columns:1fr; gap:28px; }
+    .form-row{ grid-template-columns:minmax(0,1fr) !important; }
+    .field{ min-width:0; }
+    .contact-grid{ grid-template-columns:minmax(0,1fr); gap:28px; }
+    .contact-grid > *{ min-width:0; }
     .contact-info, .form-card{ width:100%; max-width:100%; }
     .contact-link{ width:100%; }
     .areas-grid{ grid-template-columns:1fr; gap:18px; }
@@ -680,11 +695,14 @@
     .form-card{ width:100%; max-width:100%; margin:0 auto; padding:24px; }
     .field input, .field select, .field textarea{ padding:10px 12px; font-size:14px; }
     .faq-q{ padding:16px 2px; font-size:15px; }
-    .float-badge{ display:none; }
+    .float-badge{ font-size:10px !important; padding:8px 10px; }
+    .float-badge.f1{ top:-20px; right:4px; }
+    .float-badge.f2{ bottom:-14px; left:-6px; }
     .dash{ padding:14px; }
     .dash-body{ padding:12px; }
     .dash-card{ padding:10px; }
     .dash-card .v{ font-size:18px; }
+    .badge-row{ flex-direction:column; align-items:flex-start; }
   }
   @media (max-width:560px){
     .logo-img{ width:88px; height:88px; }
@@ -773,41 +791,47 @@
 
     <div>
       <div class="dash">
-        <div class="float-badge f1">🚀 Indexed in 2 hours</div>
-        <div class="float-badge f2">⚡ PageSpeed 99/100</div>
+        <div class="float-badge f1"><span class="dot" aria-hidden="true"></span>Agentic SEO: Monitoring...</div>
+        <div class="float-badge f2">AI Search: Connected</div>
         <div class="dash-topbar">
           <span class="dash-dot" style="background:#F87171"></span>
           <span class="dash-dot" style="background:#FBBF24"></span>
           <span class="dash-dot" style="background:#34D399"></span>
           <span class="url">velmarkdigital.com.my/dashboard</span>
+          <span class="dash-demo-label">DEMO DATA</span>
         </div>
         <div class="dash-body">
           <div class="dash-row">
             <div class="dash-card">
-              <div class="k">Google Position</div>
-              <div class="v mint">#1</div>
+              <div class="k">AI Search Visibility</div>
+              <div class="v blue">92%</div>
+              <div class="support">Across AI discovery platforms</div>
             </div>
             <div class="dash-card">
-              <div class="k">Organic Traffic</div>
-              <div class="v blue">+248%</div>
+              <div class="k">AI Brand Mentions</div>
+              <div class="v mint">+186%</div>
+              <div class="support">Brand visibility growth</div>
             </div>
           </div>
           <div class="chart-box">
-            <div class="k">Traffic — Last 30 Days</div>
-            <svg viewBox="0 0 300 90" width="100%" height="90" preserveAspectRatio="none">
+            <div class="k">AI Search Visibility — Last 30 Days</div>
+            <svg viewBox="0 0 300 90" width="100%" height="90" preserveAspectRatio="none" role="img" aria-label="Illustrative rising AI search visibility trend over the last 30 days">
               <defs>
                 <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
                   <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <polyline points="0,80 30,74 60,68 90,70 120,55 150,50 180,40 210,32 240,22 270,14 300,6" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <polygon points="0,80 30,74 60,68 90,70 120,55 150,50 180,40 210,32 240,22 270,14 300,6 300,90 0,90" fill="url(#areaGrad)"/>
+              <path d="M0 78 C18 76 25 72 38 70 S62 65 76 68 S102 65 114 57 S139 52 152 48 S177 41 190 37 S214 31 228 27 S251 18 266 16 S289 9 300 6 L300 90 L0 90 Z" fill="url(#areaGrad)"/>
+              <path d="M0 78 C18 76 25 72 38 70 S62 65 76 68 S102 65 114 57 S139 52 152 48 S177 41 190 37 S214 31 228 27 S251 18 266 16 S289 9 300 6" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
+            <div class="platform-row" aria-label="Illustrative AI discovery platforms">
+              <span>ChatGPT</span><span>Google Gemini</span><span>Microsoft Copilot</span><span>Perplexity</span><span>Claude</span>
+            </div>
           </div>
           <div class="badge-row">
-            <span class="live-badge"><span class="dot"></span>Agentic SEO: Publishing…</span>
-            <span class="live-badge">🔗 Backlinks +18</span>
+            <span class="live-badge"><span class="dot"></span>AI Citations: +18</span>
+            <span class="live-badge">⚡ PageSpeed: 99/100</span>
           </div>
         </div>
       </div>
